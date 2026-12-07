@@ -49,7 +49,7 @@ const nsSettings = (() => {
         },
         rows:{
           start:2,
-          end:16,
+          end:17,
           numRows:function(){
             return nsSettings.ranges.newData.rows.end-nsSettings.ranges.newData.rows.start + 1
           }

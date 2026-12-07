@@ -15,8 +15,10 @@ const main1 = (() => {
     let ans = comp.map((row1, i) => {
       let idx = i
       return row1.map((row) => {
-        let rslt = `${((row / schoolData[idx][2]) * 100).toFixed(2)}%`
-        return rslt
+        const goal = Number(schoolData[idx][2])
+        const val = Number(row)
+        if (!goal || isNaN(val)) return ''   // blank instead of NaN%/Infinity%
+        return `${((val / goal) * 100).toFixed(2)}%`
       })
 
     })
