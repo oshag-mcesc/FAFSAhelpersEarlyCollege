@@ -33,7 +33,7 @@ const nsSettings = (() => {
         },
         rows:{
           start:6,
-          end:20,
+          end:21,
           numRows:function(){
             return nsSettings.ranges.schoolInfo.rows.end-nsSettings.ranges.schoolInfo.rows.start + 1
           }
@@ -49,7 +49,7 @@ const nsSettings = (() => {
         },
         rows:{
           start:2,
-          end:17,
+          end:16,
           numRows:function(){
             return nsSettings.ranges.newData.rows.end-nsSettings.ranges.newData.rows.start + 1
           }
