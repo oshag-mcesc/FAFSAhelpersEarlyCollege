@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body { font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #202124; margin: 16px; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      h2 { font-size: 16px; margin: 22px 0 6px; padding-top: 10px; border-top: 1px solid #dadce0; }
+      .sub { color: #5f6368; margin-bottom: 8px; }
+      ol, ul { margin-top: 4px; padding-left: 22px; }
+      li { margin-bottom: 4px; }
+      .note { background: #fff8e1; border-left: 4px solid #f9ab00; padding: 8px 12px; margin: 10px 0; }
+      .rule { background: #e8f0fe; border-left: 4px solid #1a73e8; padding: 8px 12px; margin: 10px 0; }
+      code { background: #f1f3f4; padding: 1px 5px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <h1>FAFSA Helpers &ndash; User Guide</h1>
+    <div class="sub">How the Report tab is updated, and how to add or remove a school.</div>
+
+    <h2>The menu</h2>
+    <ul>
+      <li><b>Run It!</b> &ndash; the full weekly update. It adds two new columns (SUB and COM) to the
+        Report tab, fills them with the newest numbers from the <code>school_name_lookup</code> tab,
+        and recalculates the % column.</li>
+      <li><b>Update Percents</b> &ndash; recalculates only the % column from the newest COM column.</li>
+      <li><b>Help / User Guide</b> &ndash; opens this page.</li>
+    </ul>
+
+    <div class="rule">
+      <b>The one rule to remember:</b> the script matches schools by <b>name</b>. The school name in column A
+      of the Report tab must be the same as the school's "pretty" name in column C of the
+      <code>school_name_lookup</code> tab. (Column A of that tab is only used to look up the school in the downloaded data.) Capital letters and extra spaces don't matter, but spelling does.
+    </div>
+
+    <h2>Adding a school</h2>
+    <ol>
+      <li>Go to the <b>school_name_lookup</b> tab and add a row for the school (copy the pattern from the row above):
+        <ul>
+          <li><b>Column A</b> &ndash; the school's name exactly as it appears in the downloaded data
+            (the <code>NewMonthData</code> tab). The formulas use this to look up the school's numbers.</li>
+          <li><b>Column C</b> &ndash; the school's "pretty" name, exactly as it will appear on the Report tab.</li>
+          <li>Make sure the formula that fills the numbers (columns D to G) reaches the new row &ndash; the range in it,
+            such as <code>A2:A17</code>, should end on the last school.</li>
+        </ul></li>
+      <li>Go to the <b>Report</b> tab. Right-click the row number of a school that is <b>in the middle of the list</b>
+        and choose <b>Insert 1 row above</b>. A blank row appears with every column lined up.</li>
+      <li>Type the school's name in column A (exactly as it is in the lookup tab), then fill in GOAL and 26-27.
+        Move the row into the right alphabetical place if you like &ndash; the order doesn't matter to the script.</li>
+      <li>Choose <b>FAFSA Helpers &gt; Update Percents</b> (or wait for the next <b>Run It!</b>).</li>
+    </ol>
+    <div class="note">
+      <b>Tip:</b> don't insert the new row above the <i>first</i> school or below the <i>last</i> school.
+      Google Sheets doesn't stretch the totals (<code>SUM</code> and <code>AVERAGE</code>) for those spots, and the new
+      school would be left out of the totals. If that happens, the script will warn you, and you can fix the
+      formula in the <b>Total Goal =</b> and <b>Current Average Percent =</b> rows so it covers every school.
+    </div>
+
+    <h2>Removing a school</h2>
+    <ol>
+      <li>On the <b>Report</b> tab, right-click the school's row number and choose <b>Delete row</b>.
+        (Delete the whole row so the columns stay lined up.)</li>
+      <li>Optional: remove the school from the <b>school_name_lookup</b> tab too. If you leave it there, the script
+        will mention that it was skipped, which is harmless.</li>
+    </ol>
+
+    <h2>Please don't change</h2>
+    <ul>
+      <li>The word <b>SCHOOL</b> in column A of the heading row, and the label starting with
+        <b>Total Goal</b> in column A just below the last school. The script uses those two labels to know where
+        the school list starts and ends.</li>
+      <li>The order of the columns (School, Goal, 26-27, %). New weeks are added starting at column F.</li>
+      <li>The tab names <b>Report</b> and <b>school_name_lookup</b>.</li>
+    </ul>
+
+    <h2>Messages you might see</h2>
+    <ul>
+      <li><b>"These Report schools were not found on the lookup tab"</b> &ndash; a name on the Report tab doesn't match
+        any name in column C of the lookup tab. Check the spelling. That school's new numbers are left blank.</li>
+      <li><b>"These schools are on the lookup tab but not on the Report tab"</b> &ndash; a school was added to the
+        lookup tab but not to the Report tab yet. Add it to the Report tab (see above).</li>
+      <li><b>"The Total Goal formula ... does not cover rows"</b> &ndash; a school was added or removed where the
+        totals didn't stretch. Edit the formula so its range runs from the first school row to the last.</li>
+      <li><b>"I could not find the heading SCHOOL"</b> or <b>"...a row starting with Total Goal"</b> &ndash; one of the two
+        label cells was changed or deleted. Put it back.</li>
+    </ul>
+
+    <div class="sub" style="margin-top:20px;">Still stuck? Contact
+      <a href="mailto:michael.oshaughnessy@gmail.com?subject=FAFSA%20Helpers%20question" target="_blank">Michael O&rsquo;Shaughnessy</a>
+      (michael.oshaughnessy@gmail.com).</div>
+  </body>
+</html>
